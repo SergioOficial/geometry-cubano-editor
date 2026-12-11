@@ -1,4 +1,4 @@
-name: Build Geometry Cubano World Editor APK
+name: Build and sign Geometry Cubano World Editor APK
 
 on:
   workflow_dispatch:
@@ -6,12 +6,11 @@ on:
     paths:
       - 'world-editor/**'
       - 'package.json'
-      - 'package-lock.json'
       - 'capacitor.config.ts'
       - '.github/workflows/world-editor-apk.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -28,22 +27,73 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - name: Install dependencies
-        run: npm install
+        run: npm install --no-audit --no-fund
       - name: Add Android platform
         run: npx cap add android
       - name: Sync web app
         run: npx cap sync android
-      - name: Build APK
+      - name: Configure release signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$ANDROID_KEYSTORE_BASE64" || (echo "Falta ANDROID_KEYSTORE_BASE64" && exit 1)
+          test -n "$KEYSTORE_PASSWORD" || (echo "Falta KEYSTORE_PASSWORD" && exit 1)
+          test -n "$KEY_ALIAS" || (echo "Falta KEY_ALIAS" && exit 1)
+          test -n "$KEY_PASSWORD" || (echo "Falta KEY_PASSWORD" && exit 1)
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/geometry-cubano-release.jks
+          test -s android/app/geometry-cubano-release.jks
+          keytool -list -keystore android/app/geometry-cubano-release.jks -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          path = Path("android/app/build.gradle")
+          source = path.read_text()
+          signing = """
+              signingConfigs {
+                  release {
+                      storeFile file("geometry-cubano-release.jks")
+                      storePassword System.getenv("KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("KEY_ALIAS")
+                      keyPassword System.getenv("KEY_PASSWORD")
+                  }
+              }
+          """
+          if "signingConfigs {" not in source:
+              source, count = re.subn(r'(android\\s*\\{)', r'\\1' + signing, source, count=1)
+              if count != 1:
+                  raise SystemExit("No se encontró el bloque android en app/build.gradle")
+          pattern = r'(buildTypes\\s*\\{\\s*release\\s*\\{)'
+          if "signingConfig signingConfigs.release" not in source:
+              source, count = re.subn(pattern, r'\\1\\n            signingConfig signingConfigs.release', source, count=1)
+              if count != 1:
+                  raise SystemExit("No se encontró buildTypes.release en app/build.gradle")
+          path.write_text(source)
+          PY
+      - name: Build signed APK
         working-directory: android
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
-      - name: Upload APK
+          ./gradlew assembleRelease
+      - name: Upload signed APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: geometry-cubano-world-editor-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: geometry-cubano-editor-release
+          path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: editor-v1.0.${{ github.run_number }}
+          name: Geometry Cubano Editor v1.0.${{ github.run_number }}
+          make_latest: true
+          files: android/app/build/outputs/apk/release/app-release.apk
