@@ -4,7 +4,7 @@ Editor independiente para crear, probar, guardar e importar/exportar mundos de *
 
 <p align="center">
   <a href="https://sergiooficial.github.io/geometry-cubano-editor/"><img src="https://img.shields.io/badge/ABRIR-EDITOR-00D9FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Abrir editor"></a>
-  <a href="https://github.com/SergioOficial/geometry-cubano-editor/actions/workflows/world-editor-apk.yml"><img src="https://img.shields.io/badge/BAJAR-APK%20(DEBUG)-8A5CFF?style=for-the-badge&logo=android&logoColor=white" alt="Descargar APK"></a>
+  <a href="https://github.com/SergioOficial/geometry-cubano-editor/releases/latest"><img src="https://img.shields.io/badge/DESCARGAR-APK%20FIRMADA-8A5CFF?style=for-the-badge&logo=android&logoColor=white" alt="Descargar APK"></a>
   <a href="https://github.com/SergioOficial/geometry-cubano-editor/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/DESCARGAR-ZIP-FF397D?style=for-the-badge&logo=github&logoColor=white" alt="Descargar ZIP"></a>
   <a href="https://github.com/SergioOficial/geometry-cubano-editor"><img src="https://img.shields.io/badge/VER-CÓDIGO-FFFFFF?style=for-the-badge&logo=github&logoColor=black" alt="Ver código"></a>
 </p>
@@ -14,11 +14,11 @@ Editor independiente para crear, probar, guardar e importar/exportar mundos de *
 | Opción | Acceso |
 |---|---|
 | Editor web | [Abrir Geometry Cubano Editor](https://sergiooficial.github.io/geometry-cubano-editor/) |
-| APK Android | [Abrir compilaciones en Actions](https://github.com/SergioOficial/geometry-cubano-editor/actions/workflows/world-editor-apk.yml) |
+| APK Android | [Descargar la última APK firmada](https://github.com/SergioOficial/geometry-cubano-editor/releases/latest) |
 | Proyecto ZIP | [Descargar código ZIP](https://github.com/SergioOficial/geometry-cubano-editor/archive/refs/heads/main.zip) |
 | Código fuente | [Repositorio en GitHub](https://github.com/SergioOficial/geometry-cubano-editor) |
 
-**Para obtener la APK:** entra en Actions, abre la compilación más reciente que haya terminado correctamente y descarga el artifact `geometry-cubano-world-editor-debug-apk`. La APK de prueba no es una versión release firmada con una clave permanente.
+**APK firmada:** cada compilación correcta publica automáticamente una versión en [Releases](https://github.com/SergioOficial/geometry-cubano-editor/releases). Descarga el archivo `app-release.apk`. La aplicación usa la clave de firma permanente compartida con Geometry Cubano.
 
 ## Funciones
 - Crear y editar mundos con bloques, pinchos, rampas, sierras, orbes, pads, monedas y portales.
