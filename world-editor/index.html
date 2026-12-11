@@ -30,6 +30,51 @@ hr{border:0;border-top:1px solid #293d70;margin:9px 0}
 @media(max-width:850px){aside{width:164px;padding:6px}aside.right{width:174px}#center{padding:5px}.brand small{display:none}header{height:48px}button{padding:7px 8px;font-size:12px}}
 @media(max-width:620px){main{position:relative}aside{width:125px;padding:5px}aside.right{width:138px}.group{padding:6px;margin-bottom:6px}.tools{gap:4px}.tools button{font-size:10px;min-height:34px;padding:4px 2px}.group h3{font-size:9px}.muted{font-size:9px}label{font-size:10px}#bar button{font-size:10px;padding:6px}#worldName{max-width:115px;font-size:12px}.brand{font-size:12px}}
 @media(max-width:440px){aside{width:108px}aside.right{width:116px}.tools{grid-template-columns:1fr}header{gap:4px;padding:5px}#bar{gap:3px}}
+
+/* GC Urban Editor responsive shell */
+html,body{position:fixed;inset:0;overscroll-behavior:none;overflow:hidden!important;touch-action:pan-x pan-y}
+#app{width:100vw;height:100dvh;min-height:0;overflow:hidden;isolation:isolate}
+header{position:relative;z-index:3;background:linear-gradient(110deg,#070b20 0%,#101b42 55%,#160d32 100%);border-bottom:2px solid var(--cyan);box-shadow:0 5px 22px #0008}
+.brand{font-size:clamp(11px,1.7vw,16px);text-shadow:0 0 12px #25e7ff88;letter-spacing:1px}
+.brand:before{content:"GC // ";color:var(--pink)}
+#worldName{border-color:#315b8d;box-shadow:inset 0 0 12px #0007}
+header button,#bar button{background:linear-gradient(145deg,#172b55,#101a3c);border-color:#3c6b9b;box-shadow:0 3px 0 #071027;transition:transform .12s,border-color .12s}
+header button:active,#bar button:active{transform:translateY(2px);box-shadow:none}
+header button:first-of-type{border-color:var(--cyan);color:#8ff5ff}
+#bar{flex-shrink:0}
+#stage{background:#070d28;box-shadow:inset 0 0 35px #001e5b80,0 0 22px #00d9ff18}
+aside{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#315b8d #09132f}
+.group{box-shadow:0 5px 16px #0003}
+.group h3{color:var(--cyan);text-shadow:0 0 8px #25e7ff55}
+.tools button{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#status{flex-shrink:0;min-width:0;overflow:hidden}
+#hint{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:700px) and (orientation:landscape){
+ header{height:clamp(38px,11vh,48px);padding:4px 7px}
+ main{min-height:0;overflow:hidden}
+ aside{width:clamp(104px,18vw,145px);padding:5px}
+ aside.right{width:clamp(112px,19vw,155px)}
+ #center{padding:5px;gap:5px}
+ #stage{min-height:0}
+ .group{padding:5px;margin-bottom:5px}
+ .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tools button{font-size:clamp(9px,1.5vw,11px);min-height:30px}
+ #bar button{font-size:10px;padding:5px 6px}
+ #status{height:18px;font-size:9px}
+}
+@media(max-width:480px) and (orientation:landscape){
+ aside{width:96px}
+ aside.right{width:104px}
+ .tools{grid-template-columns:1fr}
+ .group h3{font-size:9px}
+ #worldName{max-width:100px}
+}
+@media(orientation:portrait) and (max-width:700px){
+ #app{filter:blur(2px);pointer-events:none}
+ body:after{content:"GIRA EL TELÉFONO";position:fixed;z-index:20;inset:0;display:grid;place-items:center;text-align:center;padding:28px;background:linear-gradient(145deg,#070b20f5,#111d43f5);color:#8ff5ff;font-size:clamp(22px,7vw,34px);font-weight:1000;letter-spacing:2px;text-shadow:0 0 18px #25e7ff;pointer-events:auto}
+ body:before{content:"↻  Geometry Cubano World Editor";position:fixed;z-index:21;top:calc(50% + 35px);left:0;right:0;text-align:center;color:white;font-size:12px;pointer-events:none}
+}
+
 </style></head>
 <body><div id="app">
 <header><div class="brand">GEOMETRY CUBANO <small>WORLD EDITOR</small></div><input id="worldName" value="Mi primer mundo" aria-label="Nombre del mundo"><button id="saveBtn">💾 Guardar</button><button id="exportBtn">⬇ Exportar</button></header>
